@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>店長採用テスト - 株式会社DelightZ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', 'Yu Gothic', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #e8f5f7 0%, #f0f8fa 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #26a69a 0%, #00897b 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: #e0f2f1;
+            height: 8px;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: #26a69a;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .info-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #00897b;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            padding: 12px 16px;
+            border: 2px solid #b2dfdb;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #26a69a;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #26a69a;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            color: #00897b;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            border-left: 4px solid #26a69a;
+        }
+
+        .image-placeholder {
+            background: #eceff1;
+            border: 2px dashed #90a4ae;
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .image-placeholder-icon {
+            font-size: 48px;
+            color: #90a4ae;
+            margin-bottom: 15px;
+        }
+
+        .image-placeholder-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #546e7a;
+            margin-bottom: 10px;
+        }
+
+        .image-placeholder-desc {
+            font-size: 14px;
+            color: #78909c;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .answer-area {
+            margin: 20px 0;
+        }
+
+        .answer-area label {
+            display: block;
+            font-weight: 600;
+            color: #00897b;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .answer-area textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 16px;
+            border: 2px solid #b2dfdb;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .answer-area textarea:focus {
+            outline: none;
+            border-color: #26a69a;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: #26a69a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #00897b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(38, 166, 154, 0.3);
+        }
+
+        .btn-secondary {
+            background: #78909c;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #546e7a;
+        }
+
+        .btn-save {
+            background: #ffa726;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #fb8c00;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .status-bar {
+            background: #e0f2f1;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #00897b;
+        }
+
+        .status-number {
+            font-weight: 700;
+            font-size: 18px;
+            color: #26a69a;
+        }
+
+
+
+        .result-header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%);
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .result-header h2 {
+            color: #00897b;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #e0f2f1;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #00897b;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #26a69a;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .answer-list {
+            margin-top: 30px;
+        }
+
+        .answer-item {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #26a69a;
+        }
+
+        .answer-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .answer-item-title {
+            font-weight: 600;
+            color: #00897b;
+            font-size: 14px;
+        }
+
+        .answer-item-status {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .status-answered {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .status-unanswered {
+            background: #ffccbc;
+            color: #d84315;
+        }
+
+        .answer-item-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .save-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #26a69a;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .save-notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+            }
+        }
+
+        .intro-section {
+            padding: 30px;
+            background: #e0f2f1;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .intro-section h3 {
+            color: #00897b;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .intro-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .intro-section li {
+            padding: 8px 0;
+            color: #546e7a;
+            line-height: 1.6;
+        }
+
+        .intro-section li:before {
+            content: "✓ ";
+            color: #26a69a;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .reset-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: none;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .reset-btn.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="reset-btn" id="resetBtn" onclick="confirmReset()">🔄 リセット</button>
+            <h1>店長採用テスト</h1>
+            <p>株式会社DelightZ - 買取専門店 諭吉</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="content">
+            <!-- Initial Info Section -->
+            <div id="infoSection" class="section active">
+                <div class="intro-section">
+                    <h3>テスト概要</h3>
+                    <ul>
+                        <li>目的: 店長として必要な高度な判定力・経営視点・指導力の確認</li>
+                        <li>対象者: 入社2〜3年の店長候補</li>
+                        <li>時間: 120〜150分(記述のみ)</li>
+                        <li>配点: 時計/バッグ/宝石/貴金属/その他 各20点 = 100点</li>
+                        <li>合格基準: 総合80点以上 かつ 各カテゴリ60%以上</li>
+                    </ul>
+                </div>
+
+                <div class="info-form">
+                    <div class="form-group">
+                        <label>受験日</label>
+                        <input type="date" id="testDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>部署</label>
+                        <input type="text" id="department" placeholder="例: 福岡営業部" required>
+                    </div>
+                    <div class="form-group">
+                        <label>氏名</label>
+                        <input type="text" id="candidateName" placeholder="山田 太郎" required>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="startBtn" onclick="startTest()">テストを開始</button>
+                </div>
+            </div>
+
+            <!-- Question Section -->
+            <div id="questionSection" class="section">
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span>問題:</span>
+                        <span class="status-number" id="currentQuestion">1</span>
+                        <span>/</span>
+                        <span class="status-number" id="totalQuestions">100</span>
+                    </div>
+                    <div class="status-item">
+                        <span>回答済:</span>
+                        <span class="status-number" id="answeredCount">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span>未回答:</span>
+                        <span class="status-number" id="unansweredCount">100</span>
+                    </div>
+                </div>
+
+                <div class="category-badge" id="categoryBadge"></div>
+                <div class="question-number" id="questionNumber"></div>
+                <div class="question-text" id="questionText"></div>
+                <div id="imagePlaceholder"></div>
+
+                <div class="answer-area">
+                    <label>解答欄</label>
+                    <textarea id="answerInput" placeholder="こちらに解答を記入してください..."></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()">← 前の問題</button>
+                    <button class="btn btn-save" onclick="saveProgress()">途中保存</button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">次の問題 →</button>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div id="resultSection" class="section">
+                <div class="result-header">
+                    <h2>テスト完了</h2>
+                    <p>お疲れ様でした。解答を送信してください。</p>
+                </div>
+
+                <div class="result-stats">
+                    <div class="stat-card">
+                        <div class="stat-label">総問題数</div>
+                        <div class="stat-value" id="resultTotal">100</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">回答済み</div>
+                        <div class="stat-value" id="resultAnswered">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">未回答</div>
+                        <div class="stat-value" id="resultUnanswered">100</div>
+                    </div>
+                </div>
+
+                <div class="download-buttons">
+                    <button class="btn btn-primary" onclick="downloadJSON()">JSON形式でダウンロード</button>
+                    <button class="btn btn-primary" onclick="downloadCSV()">CSV形式でダウンロード</button>
+                </div>
+
+                <div class="answer-list" id="answerList"></div>
+
+                <div class="button-group" style="margin-top: 30px;">
+                    <button class="btn btn-secondary" onclick="backToTest()">テストに戻る</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="save-notification" id="saveNotification">
+        ✓ 保存しました
+    </div>
+
+    <script>
+        // Test data
+        const questions = [
+            // 時計 Part 1 (Q1-Q10)
+            {
+                category: "時計 Part 1",
+                number: "Q1",
+                text: "ロレックス サブマリーナ 16610と116610LNを比較し、査定額に差が出る理由を5つ挙げてください。",
+                hasImage: false
+            },
+            {
+                category: "時計 Part 1",
+                number: "Q2",
+                text: "この文字盤がリダン(再塗装)されている可能性があります。判断ポイントを4つ挙げ、リダン品だった場合の対応を説明してください。",
+                hasImage: true,
+                imageDesc: "ロレックスの文字盤のクローズアップ画像(リダンの疑いあり)"
+            },
+            {
+                category: "時計 Part 1",
+                number: "Q3",
+                text: "保証書の保証期間が10年前に切れているロレックスを査定します。保証書の価値をどう評価し、お客様にどう説明しますか?",
+                hasImage: false
+            },
+            {
+                category: "時計 Part 1",
+                number: "Q4",
+                text: "現在のロレックス市場で「スポーツモデル」と「ドレスモデル」の買取戦略の違いを説明し、店舗としてどう対応すべきか述べてください。",
+                hasImage: false
+            },
+            {
+                category: "時計 Part 1",
+                number: "Q5",
+                text: "このブレスレットの状態を評価し、コマ調整跡が査定に与える影響を説明してください。",
+                hasImage: true,
+                imageDesc: "ロレックスブレスレットのコマ部分の拡大画像(調整跡あり)"
+            },
+            {
+                category: "時計 Part 1",
+                number: "Q6",
+                text: "並行輸入品と正規品のロレックスを見分ける方法を3つ挙げ、それぞれの買取価格への影響を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "時計 Part 1",
+                number: "Q7",
+                text: "この型番から製造年代とモデルの特徴を判定し、査定時の注意点を3つ挙げてください。",
+                hasImage: true,
+                imageDesc: "オメガ スピードマスターの型番刻印部分"
+            },
+            {
+                category: "時計 Part 1",
+                number: "Q8",
+                text: "防水性能テストが必要な時計とそうでない時計の判断基準を説明し、テストが必要な場合の対応方法を述べてください。",
+                hasImage: false
+            },
+            {
+                category: "時計 Part 1",
+                number: "Q9",
+                text: "このモデルの真贋判定ポイントを5つ挙げ、偽物によく見られる特徴を説明してください。",
+                hasImage: true,
+                imageDesc: "カルティエ バロンブルーの文字盤"
+            },
+            {
+                category: "時計 Part 1",
+                number: "Q10",
+                text: "時計市場のトレンド変化(デジタル化、スマートウォッチの普及など)が買取業界に与える影響と、店舗としての対応戦略を説明してください。",
+                hasImage: false
+            },
+            // 時計 Part 2 (Q11-Q20)
+            {
+                category: "時計 Part 2",
+                number: "Q11",
+                text: "この複雑時計の機能を識別し、査定時の重要確認ポイントを4つ説明してください。",
+                hasImage: true,
+                imageDesc: "パテック・フィリップの複雑時計の文字盤"
+            },
+            {
+                category: "時計 Part 2",
+                number: "Q12",
+                text: "新人スタッフが「古い時計は価値が低い」と誤解しています。ヴィンテージウォッチの価値について、どのように指導しますか?具体例を交えて説明してください。",
+                hasImage: false
+            },
+            {
+                category: "時計 Part 2",
+                number: "Q13",
+                text: "限定モデルの時計(生産本数500本など)を査定する際の価値判定方法と、お客様への価格説明トークを書いてください。",
+                hasImage: false
+            },
+            {
+                category: "時計 Part 2",
+                number: "Q14",
+                text: "このムーブメントの状態から、オーバーホールの必要性を判断し、査定価格への影響を説明してください。",
+                hasImage: true,
+                imageDesc: "時計のムーブメント内部画像"
+            },
+            {
+                category: "時計 Part 2",
+                number: "Q15",
+                text: "お客様が「この時計は父の形見で、修理してでも高く売りたい」と相談されました。店長としてどのようにアドバイスし、どう対応しますか?",
+                hasImage: false
+            },
+            {
+                category: "時計 Part 2",
+                number: "Q16",
+                text: "複数ブランドの時計を一度に10本持ち込まれました。効率的に査定を進める手順と優先順位の付け方を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "時計 Part 2",
+                number: "Q17",
+                text: "個人名が刻印された時計の買取可否を判断し、お客様への説明と店舗としての対応方針を述べてください。",
+                hasImage: true,
+                imageDesc: "時計の裏蓋刻印(個人名入り)"
+            },
+            {
+                category: "時計 Part 2",
+                number: "Q18",
+                text: "時計の真贋判定でグレーゾーンの商品があります。店長として最終判断をする際の基準と、リスク管理の方法を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "時計 Part 2",
+                number: "Q19",
+                text: "スタッフが時計の査定で30万円の誤差を出してしまいました。再発防止のための指導方法と、システム改善案を提案してください。",
+                hasImage: false
+            },
+            {
+                category: "時計 Part 2",
+                number: "Q20",
+                text: "デジタル時計やスマートウォッチの査定基準を説明し、アナログ時計との査定方法の違いを述べてください。",
+                hasImage: true,
+                imageDesc: "デジタル時計の液晶画面"
+            },
+            // バッグ・財布 Part 1 (Q1-Q10)
+            {
+                category: "バッグ・財布 Part 1",
+                number: "Q1",
+                text: "エルメス バーキンの素材が「トゴ」「エプソン」「トリヨンクレマンス」それぞれの場合、査定額にどう影響しますか?各素材の特徴と評価ポイントを説明してください。",
+                hasImage: false
+            },
+            {
+                category: "バッグ・財布 Part 1",
+                number: "Q2",
+                text: "このハンドルにベタつきの初期症状が見られます。今後の劣化進行を予測し、現時点での査定判断を述べてください。",
+                hasImage: true,
+                imageDesc: "ルイ・ヴィトンのハンドル部分(ベタつきの初期症状)"
+            },
+            {
+                category: "バッグ・財布 Part 1",
+                number: "Q3",
+                text: "お客様がルイ・ヴィトンのオーダーメイド品(イニシャル刻印入り)を持ち込まれました。買取可否の判断基準と、お客様への説明を書いてください。",
+                hasImage: false
+            },
+            {
+                category: "バッグ・財布 Part 1",
+                number: "Q4",
+                text: "シャネル マトラッセで「黒」「ベージュ」「ピンク」「グリーン」を比較した場合の人気順位と、それぞれの買取戦略を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "バッグ・財布 Part 1",
+                number: "Q5",
+                text: "このモデルは10年前に廃盤になっています。現在の市場価値を判断するポイント3つと、査定額の決定方法を説明してください。",
+                hasImage: true,
+                imageDesc: "10年前に廃盤になったブランドバッグ"
+            },
+            {
+                category: "バッグ・財布 Part 1",
+                number: "Q6",
+                text: "ルイ・ヴィトンの各ライン(モノグラム、ダミエ、エピ、マルチカラー)の現在の人気度を順位付けし、その理由を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "バッグ・財布 Part 1",
+                number: "Q7",
+                text: "これらの素材を識別し、それぞれの特徴と査定時の評価ポイントを説明してください。",
+                hasImage: true,
+                imageDesc: "エルメスの素材サンプル(トゴ、エプソン、クレマンス)"
+            },
+            {
+                category: "バッグ・財布 Part 1",
+                number: "Q8",
+                text: "ヴィンテージバッグの市場トレンドを分析し、どのような年代・ブランドが現在注目されているか、その理由と併せて説明してください。",
+                hasImage: false
+            },
+            {
+                category: "バッグ・財布 Part 1",
+                number: "Q9",
+                text: "レア商品や限定品を査定する際の本部確認フローと、確認すべき情報を詳細に説明してください。",
+                hasImage: false
+            },
+            {
+                category: "バッグ・財布 Part 1",
+                number: "Q10",
+                text: "この金具の状態を評価し、変色・腐食が査定価格に与える影響と、お客様への説明方法を書いてください。",
+                hasImage: true,
+                imageDesc: "バッグの金具部分(緑青や変色あり)"
+            },
+            // バッグ・財布 Part 2 (Q11-Q20)
+            {
+                category: "バッグ・財布 Part 2",
+                number: "Q11",
+                text: "このGGパターンの真贋を判定し、本物と偽物の違いを5つ挙げてください。",
+                hasImage: true,
+                imageDesc: "グッチのGGパターン(真贋判定ポイント)"
+            },
+            {
+                category: "バッグ・財布 Part 2",
+                number: "Q12",
+                text: "お客様から「このバッグは海外で購入したが、国内正規品と何か違いはあるか」と質問されました。どのように調査し、説明しますか?",
+                hasImage: false
+            },
+            {
+                category: "バッグ・財布 Part 2",
+                number: "Q13",
+                text: "季節商品(夏用のカゴバッグ、冬用のファーバッグなど)の買取タイミングと価格設定戦略を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "バッグ・財布 Part 2",
+                number: "Q14",
+                text: "修理歴のあるバッグを査定する際、修理箇所によって査定額がどう変わるか、具体例を3つ挙げて説明してください。",
+                hasImage: false
+            },
+            {
+                category: "バッグ・財布 Part 2",
+                number: "Q15",
+                text: "このセリーヌの刻印から真贋を判定し、本物の特徴を5つ説明してください。",
+                hasImage: true,
+                imageDesc: "セリーヌのロゴ刻印部分"
+            },
+            {
+                category: "バッグ・財布 Part 2",
+                number: "Q16",
+                text: "内側に強い臭い(香水、タバコ、ペットなど)が付いているバッグの査定方法と、お客様への説明・交渉術を書いてください。",
+                hasImage: false
+            },
+            {
+                category: "バッグ・財布 Part 2",
+                number: "Q17",
+                text: "限定コラボ商品(ルイ・ヴィトン×草間彌生など)の価値判定基準を4つ挙げ、通常ラインとの査定の違いを説明してください。",
+                hasImage: false
+            },
+            {
+                category: "バッグ・財布 Part 2",
+                number: "Q18",
+                text: "この内側の状態をランク評価し、減点ポイントを3つ指摘してください。また、改善可能な汚れかどうかも判断してください。",
+                hasImage: true,
+                imageDesc: "バッグの内側(汚れ・シミあり)"
+            },
+            {
+                category: "バッグ・財布 Part 2",
+                number: "Q19",
+                text: "付属品(箱、保存袋、レシート、ギャランティカード)が査定額に与える影響をブランド別に説明し、優先順位を付けてください。",
+                hasImage: false
+            },
+            {
+                category: "バッグ・財布 Part 2",
+                number: "Q20",
+                text: "このファスナーメーカーを確認し、ブランドごとの純正ファスナーの特徴と真贋判定への活用方法を説明してください。",
+                hasImage: true,
+                imageDesc: "ファスナーの裏面(YKK以外のメーカー)"
+            },
+            // ダイヤ・宝石 Part 1 (Q1-Q10)
+            {
+                category: "ダイヤ・宝石 Part 1",
+                number: "Q1",
+                text: "2.5ctのダイヤモンド(F/VS2/VG)を査定します。1ct以下のダイヤと比較して特に注意すべき点を5つ挙げ、買取価格算出を行ってください。",
+                hasImage: false
+            },
+            {
+                category: "ダイヤ・宝石 Part 1",
+                number: "Q2",
+                text: "このファンシーカットのダイヤを評価する際、ラウンドブリリアントカットと比較してどのような違いがありますか?",
+                hasImage: true,
+                imageDesc: "ハートシェイプダイヤモンドの画像"
+            },
+            {
+                category: "ダイヤ・宝石 Part 1",
+                number: "Q3",
+                text: "カルティエのダイヤリングとノーブランドの同グレードダイヤリングでは、査定額にどの程度の差が出ますか?その理由と判断基準を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "ダイヤ・宝石 Part 1",
+                number: "Q4",
+                text: "お客様が「このダイヤは合成ダイヤではないか」と心配されています。店長としてどう確認し、どう説明しますか?",
+                hasImage: false
+            },
+            {
+                category: "ダイヤ・宝石 Part 1",
+                number: "Q5",
+                text: "このエメラルドに処理(オイル含浸など)が施されている可能性があります。確認方法と、処理石だった場合の査定への影響を説明してください。",
+                hasImage: true,
+                imageDesc: "エメラルドリングの拡大画像"
+            },
+            {
+                category: "ダイヤ・宝石 Part 1",
+                number: "Q6",
+                text: "脇石付きジュエリーの評価配分方法を説明し、メインストーンと脇石の価値バランスをどう判断するか述べてください。",
+                hasImage: false
+            },
+            {
+                category: "ダイヤ・宝石 Part 1",
+                number: "Q7",
+                text: "この大粒ダイヤ(3ct)の査定で特に重視すべき点を4つ挙げ、小粒ダイヤとの査定方法の違いを説明してください。",
+                hasImage: true,
+                imageDesc: "大粒ダイヤモンドの4C評価表示"
+            },
+            {
+                category: "ダイヤ・宝石 Part 1",
+                number: "Q8",
+                text: "ルース(裸石)とセッティング済みのダイヤモンドでは、査定方法にどのような違いがありますか?それぞれのメリット・デメリットを説明してください。",
+                hasImage: false
+            },
+            {
+                category: "ダイヤ・宝石 Part 1",
+                number: "Q9",
+                text: "ブランドジュエリー(ティファニー、カルティエ、ヴァン クリーフ&アーペル)の付加価値を評価する際の基準を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "ダイヤ・宝石 Part 1",
+                number: "Q10",
+                text: "このカラーダイヤモンドの評価基準を説明し、通常の無色ダイヤとの査定方法の違いを述べてください。",
+                hasImage: true,
+                imageDesc: "カラーダイヤモンド(ピンクダイヤ)の画像"
+            },
+            // ダイヤ・宝石 Part 2 (Q11-Q20)
+            {
+                category: "ダイヤ・宝石 Part 2",
+                number: "Q11",
+                text: "このサファイアの色をGIA基準で評価し、産地を推定してください。また買取価格に影響する要素を3つ挙げてください。",
+                hasImage: true,
+                imageDesc: "サファイアの色評価(コーンフラワーブルー)"
+            },
+            {
+                category: "ダイヤ・宝石 Part 2",
+                number: "Q12",
+                text: "婚約指輪・結婚指輪を売却希望のお客様への配慮すべき接客ポイント3つと、査定時の確認事項5つを説明してください。",
+                hasImage: false
+            },
+            {
+                category: "ダイヤ・宝石 Part 2",
+                number: "Q13",
+                text: "鑑別書はあるが鑑定書がないダイヤモンドを査定する際の手順と、お客様への説明方法を具体的に書いてください。",
+                hasImage: false
+            },
+            {
+                category: "ダイヤ・宝石 Part 2",
+                number: "Q14",
+                text: "処理石(加熱処理、含浸処理、照射処理など)と天然石の見分け方を3つ説明し、それぞれが買取価格に与える影響を述べてください。",
+                hasImage: false
+            },
+            {
+                category: "ダイヤ・宝石 Part 2",
+                number: "Q15",
+                text: "このパールの品質を6要素(照り、巻き、形、色、サイズ、連相)で評価し、査定ポイントを5つ挙げてください。",
+                hasImage: true,
+                imageDesc: "アコヤパールのネックレス"
+            },
+            {
+                category: "ダイヤ・宝石 Part 2",
+                number: "Q16",
+                text: "デザインジュエリーの価値評価方法を説明し、有名デザイナー作品とそうでない作品の査定の違いを述べてください。",
+                hasImage: false
+            },
+            {
+                category: "ダイヤ・宝石 Part 2",
+                number: "Q17",
+                text: "宝石の産地による価値の違い(ミャンマー産ルビー、カシミール産サファイアなど)を説明し、産地証明がない場合の対応を述べてください。",
+                hasImage: false
+            },
+            {
+                category: "ダイヤ・宝石 Part 2",
+                number: "Q18",
+                text: "この画像から合成ダイヤモンドかどうかを判定し、天然ダイヤとの見分け方を4つ説明してください。",
+                hasImage: true,
+                imageDesc: "合成ダイヤモンドの特徴的な内包物"
+            },
+            {
+                category: "ダイヤ・宝石 Part 2",
+                number: "Q19",
+                text: "お客様から「古いジュエリーをリフォームするのと売却するのとどちらが良いか」と相談されました。どのようにアドバイスしますか?",
+                hasImage: false
+            },
+            {
+                category: "ダイヤ・宝石 Part 2",
+                number: "Q20",
+                text: "これらのファンシーカットの特徴と査定時の注意点を説明し、ラウンドブリリアントとの価格差の理由を述べてください。",
+                hasImage: true,
+                imageDesc: "ファンシーカットダイヤ(オーバル、マーキース、エメラルドカット)"
+            },
+            // 貴金属 Part 1 (Q1-Q10)
+            {
+                category: "貴金属 Part 1",
+                number: "Q1",
+                text: "刻印が「K18WG」「Pt850」など複数ある複雑な商品を査定します。各パーツの品位を判断し、買取価格を算出する手順を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "貴金属 Part 1",
+                number: "Q2",
+                text: "このネックレスが変色しています。変色の原因を推定し、本物の金かどうか判断する方法を3つ挙げてください。",
+                hasImage: true,
+                imageDesc: "変色した金ネックレスの画像"
+            },
+            {
+                category: "貴金属 Part 1",
+                number: "Q3",
+                text: "ティファニーやブルガリのシルバーアクセサリーを査定する際、地金価値とブランド価値のバランスをどう取りますか?",
+                hasImage: false
+            },
+            {
+                category: "貴金属 Part 1",
+                number: "Q4",
+                text: "お客様から「金メッキと金張りは何が違うのか」と質問されました。それぞれの特徴と買取可否を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "貴金属 Part 1",
+                number: "Q5",
+                text: "この比重測定結果から、商品の品位を判定してください。計算過程も示してください。",
+                hasImage: true,
+                imageDesc: "比重測定の数値表示画像"
+            },
+            {
+                category: "貴金属 Part 1",
+                number: "Q6",
+                text: "海外刻印(585、750、925など)の商品を査定する際の換算方法と、国内刻印との違いを説明してください。",
+                hasImage: false
+            },
+            {
+                category: "貴金属 Part 1",
+                number: "Q7",
+                text: "変形・損傷した貴金属(切れたチェーン、曲がったリングなど)の査定方法と、お客様への説明トークを書いてください。",
+                hasImage: false
+            },
+            {
+                category: "貴金属 Part 1",
+                number: "Q8",
+                text: "この複雑な刻印を判読し、各部分の素材を特定してください。判読が困難な場合の対応方法も説明してください。",
+                hasImage: true,
+                imageDesc: "複雑な刻印(複数の品位表示)"
+            },
+            {
+                category: "貴金属 Part 1",
+                number: "Q9",
+                text: "古い貴金属の酸化・変色に対する対応方法と、清掃後の査定価格への影響について説明してください。",
+                hasImage: false
+            },
+            {
+                category: "貴金属 Part 1",
+                number: "Q10",
+                text: "この商品を査定する手順を説明し、石を外すべきか判断基準を述べてください。",
+                hasImage: true,
+                imageDesc: "石付きの金リング(石の取り外し要否判定)"
+            },
+            // 貴金属 Part 2 (Q11-Q20)
+            {
+                category: "貴金属 Part 2",
+                number: "Q11",
+                text: "これがプラチナか銀かを判定するための3つの方法を説明し、それぞれの買取価格の違いを述べてください。",
+                hasImage: true,
+                imageDesc: "プラチナと銀の識別テスト画像"
+            },
+            {
+                category: "貴金属 Part 2",
+                number: "Q12",
+                text: "お客様が貴金属を段ボール1箱分持ち込まれました。店長として効率的に査定を進める手順と、待ち時間の配慮方法を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "貴金属 Part 2",
+                number: "Q13",
+                text: "本日の金相場が昨日より500円/g上昇しています。昨日査定したお客様が今日来店された場合、どう対応しますか?",
+                hasImage: false
+            },
+            {
+                category: "貴金属 Part 2",
+                number: "Q14",
+                text: "貴金属の市場動向(金、プラチナ、銀の価格推移)を分析し、買取戦略への活用方法を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "貴金属 Part 2",
+                number: "Q15",
+                text: "このアクセサリーがメッキ品かどうか判定し、メッキの厚さを推定する方法を3つ説明してください。",
+                hasImage: true,
+                imageDesc: "メッキ品の見分け方(剥がれや色の違い)"
+            },
+            {
+                category: "貴金属 Part 2",
+                number: "Q16",
+                text: "高額貴金属(100万円以上)を扱う際のリスク管理方法と、安全対策について詳細に説明してください。",
+                hasImage: false
+            },
+            {
+                category: "貴金属 Part 2",
+                number: "Q17",
+                text: "金歯や医療用貴金属を持ち込まれた場合の対応方法と、査定時の注意点を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "貴金属 Part 2",
+                number: "Q18",
+                text: "このブランドアクセサリーの地金価値とブランド価値を分けて評価し、総合的な査定額を算出してください。",
+                hasImage: true,
+                imageDesc: "ブランドアクセサリーの地金価値評価"
+            },
+            {
+                category: "貴金属 Part 2",
+                number: "Q19",
+                text: "スタッフが貴金属の計算で頻繁にミスをしています。正確な計算方法の指導法と、ミス防止策を提案してください。",
+                hasImage: false
+            },
+            {
+                category: "貴金属 Part 2",
+                number: "Q20",
+                text: "この溶接痕を評価し、修理歴が査定価格に与える影響と、お客様への説明方法を書いてください。",
+                hasImage: true,
+                imageDesc: "溶接痕のあるネックレス"
+            },
+            // その他(部下の育成・指導力) Part 1 (Q1-Q10)
+            {
+                category: "その他(部下の育成・指導力) Part 1",
+                number: "Q1",
+                text: "入社3ヶ月の新人スタッフが時計の査定で「これはロレックスのサブマリーナです」と自信満々に言いましたが、実際にはオメガのシーマスターでした。この場面を目撃した店長として、どのように指導しますか?その場での対応と、後日のフォローアップも含めて説明してください。",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 1",
+                number: "Q2",
+                text: "入社1年目のスタッフが貴金属の計算ミスを3日連続で繰り返しています。本人は「計算は苦手です」と言っています。店長として、このスタッフの計算力を向上させるための具体的な育成プランを立ててください(期間、方法、確認方法を含む)。",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 1",
+                number: "Q3",
+                text: "ベテランスタッフ(入社5年)が新人に対して「そんなことも分からないのか」と高圧的な態度を取っている場面を見ました。店内の雰囲気も悪化しています。店長として、ベテランスタッフにどのように指導し、新人をどうフォローしますか?",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 1",
+                number: "Q4",
+                text: "2年目のスタッフが「もっと難しい査定を任せてほしい」と意欲を見せています。しかし、基本的な真贋判定にまだ不安が残ります。店長として、このスタッフの成長意欲を維持しつつ、どのような段階的な育成計画を立てますか?(3ヶ月スパンで具体的に)",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 1",
+                number: "Q5",
+                text: "新人スタッフの初めての接客場面です。お客様が高額なエルメスのバーキンを持ち込まれました。緊張している新人に対して、店長としてどのようにサポートしますか?接客中の関与度合いと、接客後のフィードバック方法を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 1",
+                number: "Q6",
+                text: "あるスタッフが査定中に「この商品は買取できません」とお客様に断った後、あなた(店長)が確認すると買取可能な商品でした。スタッフの判断ミスでお客様が帰ってしまいました。このスタッフにどのように指導し、今後同様のミスを防ぐ仕組みをどう作りますか?",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 1",
+                number: "Q7",
+                text: "スタッフAは真贋判定は得意だが接客が苦手、スタッフBは接客は上手いが査定知識が不足しています。この2名のスタッフを、それぞれどのように育成しますか?個別の強みを活かしつつ、弱点を補う具体的な指導方法を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 1",
+                number: "Q8",
+                text: "ある日、スタッフが「お客様から『前回の担当者の方が高く買い取ってくれた』と言われました。どう対応すればよかったですか?」と相談してきました。店長として、この場面での正しい対応方法を指導してください。また、なぜそのように対応すべきかの理由も説明してください。",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 1",
+                number: "Q9",
+                text: "新人スタッフが「ブランド名や型番を覚えられない」と悩んでいます。店長として、効率的に商品知識を習得させるための学習方法を3つ提案し、それぞれの実践方法を具体的に説明してください。",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 1",
+                number: "Q10",
+                text: "スタッフが査定で50万円の誤差(過大評価)を出してしまいました。本人は非常に落ち込んでいます。店長として、①このミスから学ばせるべきポイント、②本人のモチベーション回復方法、③再発防止策の3つを説明してください。",
+                hasImage: false
+            },
+            // その他(部下の育成・指導力) Part 2 (Q11-Q20)
+            {
+                category: "その他(部下の育成・指導力) Part 2",
+                number: "Q11",
+                text: "毎朝の朝礼で、スタッフの商品知識を向上させるための「5分間トレーニング」を実施することにしました。店長として、1週間分(月~金)の具体的なトレーニング内容を企画してください。実践的で効果的な内容を提案してください。",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 2",
+                number: "Q12",
+                text: "あるスタッフが「お客様に嘘をついてしまいました。相場より安く言ってしまって...」と泣きながら報告してきました。店長として、どのように対応しますか?①その場での対応、②お客様への対応、③スタッフへの指導の3点を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 2",
+                number: "Q13",
+                text: "新人スタッフ3名が同時期に入社しました。3名の成長スピードに差が出始めています。(Aさん:飲み込みが早い、Bさん:平均的、Cさん:理解に時間がかかる)。店長として、3名それぞれにどのような配慮と指導を行いますか?",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 2",
+                number: "Q14",
+                text: "スタッフから「お客様に『他店の方が高く買い取ってくれそうだ』と言われました。どう対応すればよいですか?」と質問されました。店長として、このような場面での対応トークを教えてください。また、なぜそのように対応すべきかの理由も説明してください。",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 2",
+                number: "Q15",
+                text: "2年目のスタッフが最近、接客態度に覇気がなく、モチベーションが下がっているように見えます。本人に聞いても「大丈夫です」としか言いません。店長として、どのようにアプローチし、モチベーション回復を図りますか?",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 2",
+                number: "Q16",
+                text: "新しく入社したスタッフに「真贋判定」の基礎を教える必要があります。店長として、最初の1週間でどのようなOJT計画を立てますか?具体的な指導内容とスケジュールを説明してください。",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 2",
+                number: "Q17",
+                text: "優秀なスタッフが「他社から好条件でオファーがあり、退職を検討している」と相談してきました。店長として、どのように面談し、どう対応しますか?引き留めるべきか、背中を押すべきかの判断基準も含めて説明してください。",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 2",
+                number: "Q18",
+                text: "店舗全体のスキルレベルを可視化するため「スキルマトリクス」を作成することにしました。店長として、どのような項目を設定し、どのように活用しますか?具体的なマトリクスの構成と運用方法を説明してください。",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 2",
+                number: "Q19",
+                text: "あるお客様が特定のスタッフに対して「態度が悪い」とクレームを入れてきました。該当スタッフは真面目に働いていますが、表情が硬く無愛想に見えがちです。店長として、どのように指導し、改善を促しますか?",
+                hasImage: false
+            },
+            {
+                category: "その他(部下の育成・指導力) Part 2",
+                number: "Q20",
+                text: "あなたの店舗で、店長候補となるスタッフを育成することになりました。現在2年目のスタッフを、3ヶ月後に副店長レベルまで引き上げる育成計画を立ててください。具体的な指導項目、スケジュール、評価基準を示してください。",
+                hasImage: false
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let answers = [];
+        let testInfo = {};
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFromLocalStorage();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('testDate').value = today;
+        });
+
+        function startTest() {
+            const date = document.getElementById('testDate').value;
+            const dept = document.getElementById('department').value;
+            const name = document.getElementById('candidateName').value;
+
+            if (!date || !dept || !name) {
+                alert('すべての項目を入力してください');
+                return;
+            }
+
+            testInfo = { date, department: dept, name };
+            
+            // Initialize answers array
+            answers = new Array(questions.length).fill('');
+
+            document.getElementById('infoSection').classList.remove('active');
+            document.getElementById('questionSection').classList.add('active');
+            
+            // Show reset button
+            document.getElementById('resetBtn').classList.add('show');
+            
+            showQuestion(0);
+            saveToLocalStorage();
+        }
+
+        function confirmReset() {
+            if (confirm('テストをリセットしますか?\n\n入力した情報と回答がすべて削除され、トップページに戻ります。')) {
+                // Clear all data
+                localStorage.removeItem('storeManagerTest');
+                testInfo = {};
+                answers = [];
+                currentQuestionIndex = 0;
+                
+                // Hide reset button
+                document.getElementById('resetBtn').classList.remove('show');
+                
+                // Reset form
+                document.getElementById('testDate').value = new Date().toISOString().split('T')[0];
+                document.getElementById('department').value = '';
+                document.getElementById('candidateName').value = '';
+                
+                // Show info section, hide others
+                document.getElementById('infoSection').classList.add('active');
+                document.getElementById('questionSection').classList.remove('active');
+                document.getElementById('resultSection').classList.remove('active');
+                
+                // Reset progress bar
+                document.getElementById('progressFill').style.width = '0%';
+            }
+        }
+
+        function showQuestion(index) {
+            currentQuestionIndex = index;
+            const q = questions[index];
+
+            document.getElementById('categoryBadge').textContent = q.category;
+            document.getElementById('questionNumber').textContent = q.number;
+            document.getElementById('questionText').textContent = q.text;
+            document.getElementById('answerInput').value = answers[index] || '';
+
+            // Image placeholder
+            const imagePlaceholder = document.getElementById('imagePlaceholder');
+            if (q.hasImage) {
+                imagePlaceholder.innerHTML = `
+                    <div class="image-placeholder">
+                        <div class="image-placeholder-icon">🖼️</div>
+                        <div class="image-placeholder-title">[画像問題]</div>
+                        <div class="image-placeholder-desc">${q.imageDesc}</div>
+                    </div>
+                `;
+            } else {
+                imagePlaceholder.innerHTML = '';
+            }
+
+            // Update status
+            document.getElementById('currentQuestion').textContent = index + 1;
+            document.getElementById('totalQuestions').textContent = questions.length;
+            updateStats();
+
+            // Button states
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').textContent = 
+                index === questions.length - 1 ? 'リザルト表示 →' : '次の問題 →';
+
+            // Progress bar
+            const progress = ((index + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            // Auto-save answer when changing questions
+            saveCurrentAnswer();
+        }
+
+        function saveCurrentAnswer() {
+            const answer = document.getElementById('answerInput').value;
+            answers[currentQuestionIndex] = answer;
+            saveToLocalStorage();
+        }
+
+        function nextQuestion() {
+            saveCurrentAnswer();
+            
+            if (currentQuestionIndex === questions.length - 1) {
+                showResult();
+            } else {
+                showQuestion(currentQuestionIndex + 1);
+            }
+        }
+
+        function previousQuestion() {
+            saveCurrentAnswer();
+            if (currentQuestionIndex > 0) {
+                showQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        function saveProgress() {
+            saveCurrentAnswer();
+            showNotification();
+        }
+
+        function showNotification() {
+            const notification = document.getElementById('saveNotification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+
+        function updateStats() {
+            const answeredCount = answers.filter(a => a && a.trim() !== '').length;
+            const unansweredCount = questions.length - answeredCount;
+            
+            document.getElementById('answeredCount').textContent = answeredCount;
+            document.getElementById('unansweredCount').textContent = unansweredCount;
+        }
+
+        function showResult() {
+            document.getElementById('questionSection').classList.remove('active');
+            document.getElementById('resultSection').classList.add('active');
+
+            const answeredCount = answers.filter(a => a && a.trim() !== '').length;
+            const unansweredCount = questions.length - answeredCount;
+
+            document.getElementById('resultTotal').textContent = questions.length;
+            document.getElementById('resultAnswered').textContent = answeredCount;
+            document.getElementById('resultUnanswered').textContent = unansweredCount;
+
+            // Show all answers
+            const answerList = document.getElementById('answerList');
+            answerList.innerHTML = '<h3 style="color: #00897b; margin-bottom: 20px;">全解答一覧</h3>';
+
+            questions.forEach((q, i) => {
+                const answer = answers[i] || '';
+                const isAnswered = answer.trim() !== '';
+                
+                answerList.innerHTML += `
+                    <div class="answer-item">
+                        <div class="answer-item-header">
+                            <div class="answer-item-title">${q.category} - ${q.number}</div>
+                            <div class="answer-item-status ${isAnswered ? 'status-answered' : 'status-unanswered'}">
+                                ${isAnswered ? '回答済み' : '未回答'}
+                            </div>
+                        </div>
+                        <div style="font-size: 14px; color: #546e7a; margin: 10px 0;">${q.text}</div>
+                        <div class="answer-item-text">${answer || '(未回答)'}</div>
+                    </div>
+                `;
+            });
+
+            // Update progress to 100%
+            document.getElementById('progressFill').style.width = '100%';
+        }
+
+        function backToTest() {
+            document.getElementById('resultSection').classList.remove('active');
+            document.getElementById('questionSection').classList.add('active');
+            showQuestion(currentQuestionIndex);
+        }
+
+        function downloadJSON() {
+            const data = {
+                testInfo: testInfo,
+                questions: questions.map((q, i) => ({
+                    category: q.category,
+                    number: q.number,
+                    question: q.text,
+                    hasImage: q.hasImage,
+                    imageDesc: q.imageDesc || '',
+                    answer: answers[i] || ''
+                }))
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `店長採用テスト_${testInfo.name}_${testInfo.date}.json`;
+            a.click();
+        }
+
+        function downloadCSV() {
+            let csv = '\uFEFF'; // BOM for Excel UTF-8
+            csv += `受験日,"${testInfo.date}"\n`;
+            csv += `部署,"${testInfo.department}"\n`;
+            csv += `氏名,"${testInfo.name}"\n\n`;
+            csv += 'カテゴリ,問題番号,問題文,解答,正誤,備考\n';
+
+            questions.forEach((q, i) => {
+                const question = q.text.replace(/"/g, '""').replace(/\n/g, ' ');
+                const answer = (answers[i] || '').replace(/"/g, '""').replace(/\n/g, ' ');
+                
+                csv += `"${q.category}","${q.number}","${question}","${answer}","",""\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `店長採用テスト_${testInfo.name}_${testInfo.date}.csv`;
+            a.click();
+        }
+
+        function saveToLocalStorage() {
+            const data = {
+                testInfo: testInfo,
+                answers: answers,
+                currentQuestionIndex: currentQuestionIndex
+            };
+            localStorage.setItem('storeManagerTest', JSON.stringify(data));
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('storeManagerTest');
+            if (saved) {
+                const data = JSON.parse(saved);
+                testInfo = data.testInfo || {};
+                answers = data.answers || [];
+                currentQuestionIndex = data.currentQuestionIndex || 0;
+
+                if (testInfo.name) {
+                    document.getElementById('testDate').value = testInfo.date || '';
+                    document.getElementById('department').value = testInfo.department || '';
+                    document.getElementById('candidateName').value = testInfo.name || '';
+                    
+                    // If test was already started, show reset button
+                    document.getElementById('resetBtn').classList.add('show');
+                }
+            }
+        }
+
+        // Auto-save when typing
+        document.addEventListener('DOMContentLoaded', function() {
+            const answerInput = document.getElementById('answerInput');
+            if (answerInput) {
+                let timeout;
+                answerInput.addEventListener('input', function() {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => {
+                        saveCurrentAnswer();
+                    }, 1000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
